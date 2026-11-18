@@ -1,11 +1,17 @@
+
+/* =========================
+   CONFIGURAÇÕES GERAIS
+========================= */
+
 * {
+    margin: 0;
+    padding: 0;
     box-sizing: border-box;
 }
 
 body {
-    margin: 0;
-
     min-height: 100vh;
+    padding: 50px 20px;
 
     background: linear-gradient(
         135deg,
@@ -16,23 +22,24 @@ body {
     );
 
     font-family: Arial, Helvetica, sans-serif;
-
     color: #4a3728;
 
     display: flex;
-    justify-content: center;
+    flex-direction: column;
     align-items: center;
+    justify-content: flex-start;
 
-    padding: 50px 20px;
+    gap: 60px;
 }
 
 
-/* CAIXA PRINCIPAL */
+/* =========================
+   CAIXA PRINCIPAL
+========================= */
 
 .projetos-box {
     width: 900px;
     max-width: 100%;
-
     padding: 50px;
 
     background: rgba(255, 255, 255, 0.25);
@@ -49,14 +56,14 @@ body {
 }
 
 
-/* TÍTULO */
+/* =========================
+   TÍTULO
+========================= */
 
 .titulo {
     text-align: center;
-
     margin-bottom: 40px;
 }
-
 
 .titulo span {
     display: block;
@@ -64,16 +71,12 @@ body {
     color: #765a3b;
 
     font-size: 13px;
-
     font-weight: bold;
-
     letter-spacing: 4px;
-
     text-transform: uppercase;
 
     margin-bottom: 10px;
 }
-
 
 .titulo h1 {
     margin: 0;
@@ -83,16 +86,26 @@ body {
     font-family: Georgia, "Times New Roman", serif;
 
     font-size: 48px;
-
     font-weight: bold;
 }
 
+.titulo p {
+    max-width: 600px;
+    margin: 0 auto;
 
-/* LINHA ABAIXO DO TÍTULO */
+    color: #5c4937;
+
+    font-size: 16px;
+    line-height: 1.7;
+}
+
+
+/* =========================
+   LINHA DECORATIVA
+========================= */
 
 .linha {
     width: 45px;
-
     height: 3px;
 
     background: #8a6f4d;
@@ -101,22 +114,9 @@ body {
 }
 
 
-/* DESCRIÇÃO */
-
-.titulo p {
-    max-width: 600px;
-
-    margin: 0 auto;
-
-    color: #5c4937;
-
-    font-size: 16px;
-
-    line-height: 1.7;
-}
-
-
-/* LISTA */
+/* =========================
+   LISTA DE PROJETOS
+========================= */
 
 .lista-projetos {
     margin-top: 40px;
@@ -129,7 +129,6 @@ body {
 
 .projeto {
     display: flex;
-
     align-items: center;
 
     min-height: 90px;
@@ -146,7 +145,6 @@ body {
     background: rgba(255, 255, 255, 0.20);
 
     padding-left: 12px;
-
     padding-right: 12px;
 }
 
@@ -155,20 +153,17 @@ body {
 
 .numero {
     width: 60px;
-
     flex-shrink: 0;
 
     color: #8a6f4d;
 
     font-size: 13px;
-
     font-weight: bold;
-
     letter-spacing: 1px;
 }
 
 
-/* TEXTO DO PROJETO */
+/* NOME DO PROJETO */
 
 .nome-projeto {
     flex: 1;
@@ -178,7 +173,6 @@ body {
     font-family: Georgia, "Times New Roman", serif;
 
     font-size: 18px;
-
     line-height: 1.5;
 }
 
@@ -195,40 +189,153 @@ body {
     transition: transform 0.3s ease;
 }
 
-
-/* ANIMAÇÃO DA SETA */
-
 .projeto:hover .seta {
     transform: translateX(7px);
 }
 
 
-/* RESPONSIVIDADE */
+/* =========================
+   MEU CURRÍCULO
+========================= */
 
-@media (max-width: 650px) {
+.curriculum-section {
+    width: 900px;
+    max-width: 100%;
+
+    margin: 0 auto 60px;
+}
+
+
+/* CAIXA DO CURRÍCULO */
+
+.curriculum-card {
+    position: relative;
+
+    width: 100%;
+    padding: 50px;
+
+    background: linear-gradient(
+        135deg,
+        rgba(25, 25, 25, .9),
+        rgba(15, 15, 15, .78)
+    );
+
+    border-radius: 35px;
+
+    border: 1px solid rgba(255, 255, 255, .08);
+
+    box-shadow:
+        0 30px 70px rgba(0, 0, 0, .17);
+
+    text-align: center;
+
+    overflow: hidden;
+}
+
+
+/* TÍTULO DO CURRÍCULO */
+
+.curriculum-card h3 {
+    color: #d7b36a;
+
+    font-size: 25px;
+    font-weight: 500;
+
+    margin-bottom: 15px;
+}
+
+
+/* DESCRIÇÃO */
+
+.curriculum-card p {
+    color: #aaa;
+
+    font-size: 14px;
+    line-height: 1.8;
+
+    margin-bottom: 35px;
+}
+
+
+/* IMAGEM DO CURRÍCULO */
+
+.curriculum-image {
+    width: 100%;
+    max-width: 750px;
+
+    margin: auto;
+    padding: 10px;
+
+    background: rgba(255, 255, 255, .08);
+
+    border-radius: 20px;
+
+    box-shadow:
+        0 20px 50px rgba(0, 0, 0, .25);
+}
+
+.curriculum-image img {
+    display: block;
+
+    width: 100%;
+    height: auto;
+
+    border-radius: 12px;
+
+    object-fit: contain;
+}
+
+
+/* =========================
+   RESPONSIVIDADE
+========================= */
+
+@media (max-width: 700px) {
+
+    body {
+        padding: 30px 15px;
+        gap: 40px;
+    }
 
     .projetos-box {
         padding: 30px 22px;
     }
 
-
     .titulo h1 {
         font-size: 38px;
     }
-
 
     .projeto {
         min-height: 100px;
     }
 
-
     .numero {
         width: 45px;
     }
 
-
     .nome-projeto {
         font-size: 16px;
+    }
+
+    .curriculum-section {
+        margin-bottom: 40px;
+    }
+
+    .curriculum-card {
+        padding: 30px 20px;
+        border-radius: 28px;
+    }
+
+    .curriculum-card h3 {
+        font-size: 21px;
+    }
+
+    .curriculum-card p {
+        font-size: 13px;
+    }
+
+    .curriculum-image {
+        padding: 6px;
     }
 
 }

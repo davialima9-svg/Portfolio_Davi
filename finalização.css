@@ -1,0 +1,705 @@
+
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+
+    background: #e9e4dc;
+    color: #fff;
+
+    overflow-x: hidden;
+}
+
+
+/* =========================
+   FUNDO
+========================= */
+
+body::before {
+    content: "";
+
+    position: fixed;
+    inset: 0;
+
+    background:
+        radial-gradient(
+            circle at 10% 10%,
+            rgba(214, 196, 161, .4),
+            transparent 30%
+        ),
+        radial-gradient(
+            circle at 90% 90%,
+            rgba(255, 255, 255, .55),
+            transparent 30%
+        );
+
+    pointer-events: none;
+    z-index: -3;
+}
+
+.blur {
+    position: fixed;
+
+    border-radius: 50%;
+
+    pointer-events: none;
+
+    z-index: -2;
+}
+
+.blur1 {
+    width: 500px;
+    height: 500px;
+
+    top: -200px;
+    left: -200px;
+
+    background: #d6c4a1;
+
+    filter: blur(150px);
+
+    opacity: .7;
+}
+
+.blur2 {
+    width: 450px;
+    height: 450px;
+
+    right: -200px;
+    bottom: -200px;
+
+    background: white;
+
+    filter: blur(130px);
+
+    opacity: .8;
+}
+
+
+/* =========================
+   CONTAINER
+========================= */
+
+main {
+    width: 90%;
+    max-width: 1200px;
+
+    margin: auto;
+}
+
+
+/* =========================
+   INTRO
+========================= */
+
+.intro {
+    min-height: 100vh;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+
+    padding: 80px 0;
+
+    animation: fadeUp 1s ease;
+}
+
+.tag {
+    color: #d7b36a;
+
+    font-size: 12px;
+    font-weight: 600;
+
+    letter-spacing: 4px;
+}
+
+.intro h1 {
+    margin: 20px 0;
+
+    font-size: clamp(60px, 10vw, 120px);
+
+    line-height: .9;
+
+    letter-spacing: -6px;
+
+    color: #222;
+}
+
+.intro h1 span {
+    color: #d7b36a;
+}
+
+.intro p {
+    max-width: 550px;
+
+    color: #555;
+
+    font-size: 17px;
+
+    line-height: 1.8;
+}
+
+.scroll {
+    margin-top: 70px;
+
+    display: flex;
+    align-items: center;
+
+    gap: 12px;
+
+    color: #555;
+
+    font-size: 12px;
+
+    text-transform: uppercase;
+
+    letter-spacing: 2px;
+}
+
+.scroll span {
+    width: 30px;
+    height: 45px;
+
+    border: 1px solid #777;
+
+    border-radius: 20px;
+
+    position: relative;
+}
+
+.scroll span::after {
+    content: "";
+
+    position: absolute;
+
+    width: 4px;
+    height: 8px;
+
+    background: #d7b36a;
+
+    border-radius: 10px;
+
+    left: 50%;
+    top: 8px;
+
+    transform: translateX(-50%);
+
+    animation: scrollDown 1.5s infinite;
+}
+
+
+/* =========================
+   SEÇÕES
+========================= */
+
+.video-section,
+.quote-section {
+    margin: 100px 0;
+}
+
+.section-title {
+    display: flex;
+
+    align-items: flex-start;
+
+    gap: 25px;
+
+    margin-bottom: 35px;
+}
+
+.section-title > span {
+    color: #d7b36a;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    margin-top: 5px;
+}
+
+.section-title small {
+    color: #777;
+
+    font-size: 11px;
+
+    letter-spacing: 3px;
+}
+
+.section-title h2 {
+    color: #222;
+
+    font-size: clamp(32px, 5vw, 50px);
+
+    line-height: 1;
+
+    margin-top: 8px;
+
+    letter-spacing: -2px;
+}
+
+
+/* =========================
+   VÍDEO
+========================= */
+
+.video-card {
+    position: relative;
+
+    width: 100%;
+
+    padding: 10px;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(20, 20, 20, .95),
+            rgba(35, 35, 35, .8)
+        );
+
+    border-radius: 35px;
+
+    box-shadow:
+        0 30px 70px rgba(0, 0, 0, .2);
+
+    overflow: hidden;
+}
+
+.video-card video {
+    display: block;
+
+    width: 100%;
+
+    max-height: 650px;
+
+    object-fit: cover;
+
+    border-radius: 27px;
+
+    background: #111;
+}
+
+.video-overlay {
+    position: absolute;
+
+    top: 30px;
+    left: 30px;
+
+    padding: 8px 15px;
+
+    background: rgba(0, 0, 0, .55);
+
+    backdrop-filter: blur(10px);
+
+    border-radius: 30px;
+
+    font-size: 10px;
+
+    letter-spacing: 2px;
+
+    color: #fff;
+}
+
+
+/* =========================
+   FRASE
+========================= */
+
+.quote-section {
+    margin-bottom: 160px;
+}
+
+.quote-card {
+    position: relative;
+
+    padding: 80px 70px;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(25, 25, 25, .9),
+            rgba(15, 15, 15, .78)
+        );
+
+    border-radius: 35px;
+
+    border: 1px solid rgba(255, 255, 255, .08);
+
+    box-shadow:
+        0 30px 70px rgba(0, 0, 0, .17);
+
+    text-align: center;
+
+    overflow: hidden;
+}
+
+.quote-card::before {
+    content: "";
+
+    position: absolute;
+
+    width: 250px;
+    height: 250px;
+
+    background: rgba(215, 179, 106, .1);
+
+    border-radius: 50%;
+
+    filter: blur(70px);
+
+    top: -120px;
+    left: -100px;
+}
+
+.quote-mark {
+    color: #d7b36a;
+
+    font-family: Georgia, serif;
+
+    font-size: 100px;
+
+    line-height: .5;
+
+    margin-bottom: 35px;
+}
+
+blockquote {
+    position: relative;
+
+    max-width: 850px;
+
+    margin: auto;
+
+    font-family: Georgia, serif;
+
+    font-size: clamp(25px, 4vw, 42px);
+
+    font-weight: 400;
+
+    line-height: 1.45;
+
+    color: #fff;
+}
+
+.quote-line {
+    width: 50px;
+    height: 2px;
+
+    background: #d7b36a;
+
+    margin: 35px auto 20px;
+}
+
+.quote-card p {
+    color: #aaa;
+
+    font-size: 14px;
+
+    letter-spacing: 2px;
+
+    text-transform: uppercase;
+}
+
+
+/* =========================
+   ENCERRAMENTO
+========================= */
+
+.ending {
+    min-height: 70vh;
+
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+
+    padding: 100px 0;
+}
+
+.ending h2 {
+    margin: 25px 0;
+
+    color: #222;
+
+    font-size: clamp(45px, 7vw, 80px);
+
+    line-height: 1;
+
+    letter-spacing: -4px;
+}
+
+.ending h2 span {
+    color: #d7b36a;
+}
+
+.ending p {
+    color: #666;
+
+    margin-bottom: 35px;
+}
+
+.back-button {
+    display: inline-block;
+
+    padding: 13px 30px;
+
+    background: #d7b36a;
+
+    color: #111;
+
+    text-decoration: none;
+
+    font-weight: 600;
+
+    border-radius: 50px;
+
+    transition: .3s ease;
+}
+
+.back-button:hover {
+    transform: translateY(-4px);
+
+    box-shadow:
+        0 12px 25px rgba(215, 179, 106, .3);
+}
+
+
+/* =========================
+   FOOTER
+========================= */
+
+footer {
+    padding: 40px;
+
+    text-align: center;
+
+    color: #555;
+
+    font-size: 13px;
+}
+
+
+/* =========================
+   ANIMAÇÕES
+========================= */
+
+@keyframes fadeUp {
+
+    from {
+        opacity: 0;
+
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+
+        transform: translateY(0);
+    }
+}
+
+@keyframes scrollDown {
+
+    0% {
+        opacity: 0;
+
+        transform:
+            translate(-50%, 0);
+    }
+
+    50% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 0;
+
+        transform:
+            translate(-50%, 15px);
+    }
+}
+
+
+/* =========================
+   RESPONSIVO
+========================= */
+
+@media (max-width: 700px) {
+
+    main {
+        width: 92%;
+    }
+
+    .intro h1 {
+        letter-spacing: -3px;
+    }
+
+    .video-section,
+    .quote-section {
+        margin: 70px 0;
+    }
+
+    .video-card {
+        padding: 6px;
+
+        border-radius: 25px;
+    }
+
+    .video-card video {
+        border-radius: 20px;
+    }
+
+    .video-overlay {
+        top: 20px;
+        left: 20px;
+
+        font-size: 8px;
+    }
+
+    .quote-card {
+        padding: 55px 25px;
+
+        border-radius: 28px;
+    }
+
+    .quote-mark {
+        font-size: 70px;
+    }
+
+    .ending h2 {
+        letter-spacing: -2px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+
+/* =========================
+   CONSIDERAÇÕES FINAIS
+========================= */
+
+.conclusion {
+    margin: 100px 0 160px;
+}
+
+.conclusion-card {
+    position: relative;
+
+    padding: 65px 70px;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(25, 25, 25, .9),
+            rgba(15, 15, 15, .78)
+        );
+
+    border-radius: 35px;
+
+    border: 1px solid rgba(255, 255, 255, .08);
+
+    box-shadow:
+        0 30px 70px rgba(0, 0, 0, .17);
+
+    overflow: hidden;
+}
+
+/* Efeito decorativo */
+
+.conclusion-card::before {
+    content: "";
+
+    position: absolute;
+
+    width: 250px;
+    height: 250px;
+
+    background: rgba(215, 179, 106, .1);
+
+    border-radius: 50%;
+
+    filter: blur(70px);
+
+    top: -120px;
+    right: -100px;
+
+    pointer-events: none;
+}
+
+/* Texto */
+
+.conclusion-card p {
+    position: relative;
+
+    color: #ddd;
+
+    font-family: 'Poppins', sans-serif;
+
+    font-size: 15px;
+
+    font-weight: 300;
+
+    line-height: 2.1;
+
+    margin-bottom: 25px;
+
+    text-align: justify;
+}
+
+.conclusion-card p:last-child {
+    margin-bottom: 0;
+}
+
+/* Destaque do último parágrafo */
+
+.conclusion-card p:last-child {
+    color: #d7b36a;
+
+    font-weight: 500;
+
+    text-align: center;
+
+    margin-top: 35px;
+}
+
+/* =========================
+   RESPONSIVO
+========================= */
+
+@media (max-width: 700px) {
+
+    .conclusion {
+        margin: 70px 0 100px;
+    }
+
+    .conclusion-card {
+        padding: 45px 25px;
+
+        border-radius: 28px;
+    }
+
+    .conclusion-card p {
+        font-size: 13px;
+
+        line-height: 1.9;
+    }
+
+}

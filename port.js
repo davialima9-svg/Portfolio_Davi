@@ -1,20 +1,44 @@
+// ==========================================
+// PROTEÇÃO DE ACESSO
+// ==========================================
+
 if (sessionStorage.getItem("logado") !== "true") {
     window.location.href = "index.html";
-}
+} else {
 
-document.addEventListener("DOMContentLoaded", () => {
-    const ano = new Date().getFullYear();
-    const elAno = document.querySelector("#ano");
-    if (elAno) {
-        elAno.innerText = ano;
-    }
+    // ==========================================
+    // QUANDO A PÁGINA CARREGAR
+    // ==========================================
 
-    const btnSair = document.querySelector("#btnSair");
-    if (btnSair) {
-        btnSair.addEventListener("click", (e) => {
-            e.preventDefault();
-            sessionStorage.clear();
-            window.location.href = "index.html";
-        });
-    }
-});
+    document.addEventListener("DOMContentLoaded", function () {
+
+        // ======================================
+        // ANO AUTOMÁTICO
+        // ======================================
+
+        const elAno = document.getElementById("ano");
+
+        if (elAno) {
+            elAno.textContent = new Date().getFullYear();
+        }
+
+
+        // ======================================
+        // BOTÃO SAIR
+        // ======================================
+
+        const btnSair = document.getElementById("btnSair");
+
+        if (btnSair) {
+
+            btnSair.addEventListener("click", function (event) {
+
+                event.preventDefault();
+
+                sessionStorage.clear();
+
+                window.location.href = "index.html";
+
+            });
+
+        }
